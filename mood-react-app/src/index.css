@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .glass {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+}
+
+:root {
+  --bg-start: #1e1e24;
+  --bg-end: #0b0c10;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.bg-animated {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: linear-gradient(45deg, var(--bg-start), var(--bg-end));
+  animation: gradientMove 15s ease infinite alternate;
+  z-index: -1;
+  transition: background 1s ease-in-out;
+}
+
+/* Dynamic Mood Themes */
+.theme-neutral {
+  --bg-start: #1e1e24;
+  --bg-end: #0b0c10;
+}
+
+.theme-happy {
+  --bg-start: #ff9a9e;
+  --bg-end: #fecfef;
+}
+
+.theme-sad {
+  --bg-start: #1a2a6c;
+  --bg-end: #b21f1f;
+}
+
+.theme-angry {
+  --bg-start: #eb3349;
+  --bg-end: #f45c43;
+}
+
+.theme-chill {
+  --bg-start: #43e97b;
+  --bg-end: #38f9d7;
+}
+
+/* Custom Scrollbar for Playlist */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

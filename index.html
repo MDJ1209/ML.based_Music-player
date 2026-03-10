@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Sync Player</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="mood-player.css">
+
+    <!-- Face API for Emotion Detection -->
+    <script defer src="js/face-api.min.js"></script>
+</head>
+
+<body>
+    <!-- Dynamic Animated Background -->
+    <div id="dynamic-bg" class="mood-neutral"></div>
+
+    <!-- Hidden Video Element for Detection (Phase 2) -->
+    <!-- Opacity 0 but technically still taking space, or absolutely positioned off-screen so the browser actually renders it for the API -->
+    <div id="webcam-container" style="position: absolute; top: -9999px; left: -9999px;">
+        <video id="webcam-feed" autoplay muted playsinline width="400" height="300"></video>
+    </div>
+
+    <!-- Main App Container (Glassmorphism) -->
+    <main class="glass-container">
+
+        <!-- Header: Detection Status & Brand -->
+        <header class="app-header">
+            <h1 class="brand-title">Mood <span class="highlight">Sync</span></h1>
+            <div class="detection-status">
+                <div class="pulse-indicator"></div>
+                <span id="mood-label">Awaiting Camera...</span>
+                <button id="start-cam-btn" class="cam-btn"><i class="fa-solid fa-video"></i> Start Camera</button>
+            </div>
+        </header>
+
+        <!-- Player Area -->
+        <section class="player-section">
+            <!-- Now Playing Visuals -->
+            <div class="album-art-container">
+                <img id="album-art"
+                    src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=600&auto=format&fit=crop"
+                    alt="Album Art">
+                <div class="music-visualizer">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Track Info -->
+            <div class="track-info">
+                <h2 id="track-title">Waiting for Mood...</h2>
+                <h3 id="track-artist">System Standing By</h3>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <span id="total-time">0:00</span>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="controls">
+                <button class="control-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-btn" id="play-pause-btn"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+
+            <!-- Hidden Audio Element -->
+            <audio id="audio-player"></audio>
+        </section>
+
+        <!-- Upcoming Playlist / Scraped Results -->
+        <aside class="playlist-section">
+            <div class="playlist-header">
+                <h3>Up Next</h3>
+                <span id="playlist-mood-badge" class="badge">Awaiting Detection</span>
+            </div>
+            <ul id="playlist-container" class="playlist-list">
+                <!-- Example Skeleton Loaders or Placeholder Items -->
+                <li class="playlist-item skeleton">
+                    <div class="skel-img"></div>
+                    <div class="skel-text">
+                        <div class="skel-line"></div>
+                        <div class="skel-line short"></div>
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <script src="mood-player.js"></script>
+</body>
+
+</html>
